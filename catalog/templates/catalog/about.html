@@ -1,0 +1,19 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Find us | Project X Pharmacy{% endblock %}
+
+{% block content %}
+<main class="wrap narrow">
+  <h1>Find us</h1>
+  <p>[PHARMACY ADDRESS]</p>
+
+  <h2>Opening hours</h2>
+  <div class="card">
+    <div class="row"><span>Saturday to Thursday</span><strong>9 AM to 11 PM</strong></div>
+    <div class="row"><span>Friday</span><strong>2 PM to 11 PM</strong></div>
+  </div>
+
+  <h2>Contact</h2>
+  {% include "catalog/contact.html" %}
+</main>
+{% endblock %}

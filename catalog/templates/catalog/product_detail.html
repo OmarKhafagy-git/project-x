@@ -1,0 +1,19 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}{{ product.name }} | Project X Pharmacy{% endblock %}
+
+{% block content %}
+<main class="wrap narrow">
+  <a class="back" href="{% url 'product_list' %}?category={{ product.category }}">‹ {{ product.get_category_display }}</a>
+  <h1>{{ product.name }}</h1>
+  <p class="muted">{{ product.size }}</p>
+  <p class="price">EGP {{ product.price|floatformat }}</p>
+
+  <div class="status {% if product.available %}yes{% else %}no{% endif %}">
+    <strong>{% if product.available %}Available at the pharmacy{% else %}Not available now{% endif %}</strong>
+    <span>Updated {{ product.updated_at|date:"j F, g:i A" }}. Call first if you're coming from far away.</span>
+  </div>
+
+  {% include "catalog/contact.html" %}
+</main>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "catalog/base.html" %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <h1>Check if we have it before you come</h1>
+    <form action="{% url 'product_list' %}" method="get">
+      <label for="q">Product name</label>
+      <div class="search-row">
+        <input id="q" name="q" type="search" placeholder="For example, sunscreen">
+        <button class="button" type="submit">Search</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<main class="wrap">
+  <p>Open every day until <strong>11:00 PM</strong></p>
+  {% include "catalog/contact.html" %}
+
+  <h2>Browse by type</h2>
+  <div class="card">
+    {% for value, label in categories %}
+      <a class="row" href="{% url 'product_list' %}?category={{ value }}">
+        <span>{{ label }}</span><span class="arrow" aria-hidden="true">›</span>
+      </a>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

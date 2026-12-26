@@ -1,0 +1,55 @@
+{% extends "catalog/base.html" %}
+
+{% block title %}Products | Project X Pharmacy{% endblock %}
+
+{% block content %}
+<main class="wrap">
+  <h1>Products</h1>
+
+  <form class="filters" method="get">
+    <div class="field grow">
+      <label for="q">Product name</label>
+      <input id="q" name="q" type="search" value="{{ q }}">
+    </div>
+    <div class="field">
+      <label for="category">Type</label>
+      <select id="category" name="category">
+        <option value="">All types</option>
+        {% for value, label in categories %}
+          <option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <label class="check">
+      <input type="checkbox" name="available" value="1" {% if only_available %}checked{% endif %}>
+      Available only
+    </label>
+    <button class="button" type="submit">Search</button>
+  </form>
+
+  {% if products %}
+    <p class="muted">{{ products|length }} product{{ products|length|pluralize }}</p>
+    <div class="card">
+      {% for product in products %}
+        <a class="row" href="{% url 'product_detail' product.pk %}">
+          <span><strong>{{ product.name }}</strong><br><span class="muted">{{ product.size }}</span></span>
+          <span class="right">
+            <strong>EGP {{ product.price|floatformat }}</strong>
+            {% if product.available %}
+              <span class="tag yes">Available</span>
+            {% else %}
+              <span class="tag no">Not available</span>
+            {% endif %}
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card empty">
+      <h2>Nothing found</h2>
+      <p>Check the spelling, or ask us and we'll look for you.</p>
+      {% include "catalog/contact.html" %}
+    </div>
+  {% endif %}
+</main>
+{% endblock %}
