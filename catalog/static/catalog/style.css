@@ -63,6 +63,13 @@ a.row:hover { color: var(--dark-blue); }
 .no { background: var(--line); color: var(--muted); }
 .empty { display: grid; gap: 14px; padding: 24px 16px; text-align: center; }
 
+/* Previous / Next */
+.pages { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.pages .muted { grid-column: 2; }
+.pages .button { grid-row: 1; }
+.pages .button:first-child { justify-self: start; }
+.pages .button:last-child { grid-column: 3; justify-self: end; }
+
 /* Product page */
 .back { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
 .price { font-size: 28px; font-weight: 700; }

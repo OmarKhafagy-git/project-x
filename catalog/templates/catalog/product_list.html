@@ -28,7 +28,7 @@
   </form>
 
   {% if products %}
-    <p class="muted">{{ products|length }} product{{ products|length|pluralize }}</p>
+    <p class="muted">{{ products.paginator.count }} product{{ products.paginator.count|pluralize }}</p>
     <div class="card">
       {% for product in products %}
         <a class="row" href="{% url 'product_detail' product.pk %}">
@@ -44,6 +44,17 @@
         </a>
       {% endfor %}
     </div>
+    {% if products.has_other_pages %}
+      <nav class="pages" aria-label="Pages">
+        {% if products.has_previous %}
+          <a class="button light" href="{% querystring page=products.previous_page_number %}">Previous</a>
+        {% endif %}
+        <span class="muted">Page {{ products.number }} of {{ products.paginator.num_pages }}</span>
+        {% if products.has_next %}
+          <a class="button light" href="{% querystring page=products.next_page_number %}">Next</a>
+        {% endif %}
+      </nav>
+    {% endif %}
   {% else %}
     <div class="card empty">
       <h2>Nothing found</h2>
